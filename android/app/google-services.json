@@ -1,0 +1,54 @@
+{
+  "project_info": {
+    "project_number": "251194029043",
+    "project_id": "servis-ac-app-7e472",
+    "storage_bucket": "servis-ac-app-7e472.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:251194029043:android:7f5c7d888a9c10f449d886",
+        "android_client_info": {
+          "package_name": "com.example.tubes_ppb"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "251194029043-7leontlfdep0qid9ui5s2aqhi1be1qt4.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.example.tubes_ppb",
+            "certificate_hash": "b76f00aa9c8bb614cfa8a5c027c40acd5b249249"
+          }
+        },
+        {
+          "client_id": "251194029043-30funn7oeildl48e8b50u4s7eaadugnd.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCH6Fh27abPKRyHjtisAYYS3Lb7mpMlebY"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "251194029043-30funn7oeildl48e8b50u4s7eaadugnd.apps.googleusercontent.com",
+              "client_type": 3
+            },
+            {
+              "client_id": "251194029043-d8jfm7eus5gn5jogeiudcjrec6bd8au6.apps.googleusercontent.com",
+              "client_type": 2,
+              "ios_info": {
+                "bundle_id": "com.example.tubesPpb"
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
