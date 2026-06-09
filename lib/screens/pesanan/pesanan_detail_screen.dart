@@ -16,6 +16,7 @@ class _PesananDetailScreenState extends State<PesananDetailScreen> {
   Map<String, dynamic>? _detail;
   bool _isLoading = true;
   bool _isBatalkan = false;
+  bool _sudahUlasan = false;
 
   @override
   void initState() {
@@ -121,6 +122,7 @@ class _PesananDetailScreenState extends State<PesananDetailScreen> {
     );
 
     if (result == true && mounted) {
+      setState(() => _sudahUlasan = true);
       ScaffoldMessenger.of(context).showSnackBar(
         const SnackBar(
           content: Text('Terima kasih atas ulasan Anda!'),
@@ -274,7 +276,7 @@ class _PesananDetailScreenState extends State<PesananDetailScreen> {
                         ),
                       ),
 
-                    if (_detail!['status'] == 'selesai' && _detail!['ulasan'] == null)
+                    if (_detail!['status'] == 'selesai' && !_sudahUlasan)
                       SizedBox(
                         width: double.infinity,
                         height: 52,

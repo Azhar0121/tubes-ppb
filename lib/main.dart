@@ -4,6 +4,9 @@ import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:provider/provider.dart';
 import 'firebase_options.dart';
 import 'providers/auth_provider.dart';
+import 'providers/teknisi_auth_provider.dart';
+import 'providers/teknisi_pesanan_provider.dart';
+import 'providers/teknisi_notifikasi_provider.dart';
 import 'providers/pesanan_provider.dart';
 import 'providers/notifikasi_provider.dart';
 import 'providers/layanan_provider.dart';
@@ -32,17 +35,18 @@ class MyApp extends StatelessWidget {
     return MultiProvider(
       providers: [
         ChangeNotifierProvider(create: (_) => AuthProvider()),
+        ChangeNotifierProvider(create: (_) => TeknisiAuthProvider()),
         ChangeNotifierProvider(create: (_) => PesananProvider()),
         ChangeNotifierProvider(create: (_) => NotifikasiProvider()),
         ChangeNotifierProvider(create: (_) => LayananProvider()),
+        ChangeNotifierProvider(create: (_) => TeknisiPesananProvider()),
+        ChangeNotifierProvider(create: (_) => TeknisiNotifikasiProvider()),
       ],
       child: MaterialApp(
-        title:                     'AC Ku',
+        title: 'AC Ku',
         debugShowCheckedModeBanner: false,
         theme: ThemeData(
-          colorScheme: ColorScheme.fromSeed(
-            seedColor: const Color(0xFF1565C0),
-          ),
+          colorScheme: ColorScheme.fromSeed(seedColor: const Color(0xFF1565C0)),
           useMaterial3: true,
         ),
         home: const SplashScreen(),

@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
-import 'package:provider/provider.dart';
-import '../providers/auth_provider.dart';
-import 'auth/login_screen.dart';
+import 'package:shared_preferences/shared_preferences.dart';
+import 'auth/auth_choice_screen.dart';
 import 'home/home_screen.dart';
+import 'teknisi/teknisi_home_screen.dart';
 
 class SplashScreen extends StatefulWidget {
   const SplashScreen({super.key});
@@ -19,17 +19,26 @@ class _SplashScreenState extends State<SplashScreen> {
   }
 
   Future<void> _cekSesi() async {
+    final navigator = Navigator.of(context);
     await Future.delayed(const Duration(seconds: 2));
 
     if (!mounted) return;
 
-    final auth = Provider.of<AuthProvider>(context, listen: false);
+    final prefs = await SharedPreferences.getInstance();
+    final hasUserToken = prefs.getString('token') != null;
+    final hasTeknisiToken = prefs.getString('token_teknisi') != null;
 
-    Navigator.of(context).pushReplacement(
+    navigator.pushReplacement(
       MaterialPageRoute(
-        builder: (_) => auth.isLoggedIn
-            ? const HomeScreen()
-            : const LoginScreen(),
+        builder: (_) {
+          if (hasUserToken) {
+            return const HomeScreen();
+          }
+          if (hasTeknisiToken) {
+            return const TeknisiHomeScreen();
+          }
+          return const AuthChoiceScreen();
+        },
       ),
     );
   }
@@ -43,11 +52,11 @@ class _SplashScreenState extends State<SplashScreen> {
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
             Container(
-              width:   120,
-              height:  120,
+              width: 120,
+              height: 120,
               padding: const EdgeInsets.all(16),
               decoration: BoxDecoration(
-                color:        Colors.white,
+                color: Colors.white,
                 borderRadius: BorderRadius.circular(24),
               ),
               child: Image.asset(
@@ -59,19 +68,16 @@ class _SplashScreenState extends State<SplashScreen> {
             const Text(
               'AC Ku',
               style: TextStyle(
-                color:         Colors.white,
-                fontSize:      32,
-                fontWeight:    FontWeight.bold,
+                color: Colors.white,
+                fontSize: 32,
+                fontWeight: FontWeight.bold,
                 letterSpacing: 1.5,
               ),
             ),
             const SizedBox(height: 8),
             const Text(
               'Servis AC Mudah & Terpercaya',
-              style: TextStyle(
-                color:    Colors.white70,
-                fontSize: 14,
-              ),
+              style: TextStyle(color: Colors.white70, fontSize: 14),
             ),
             const SizedBox(height: 48),
             const CircularProgressIndicator(
